@@ -19,4 +19,5 @@ Forums are hard to follow, and threads get abandonned; it's better to
 pull substantive topics into the Wiki for knowledge-capture.
 
 It would be good to get this resolved quickly so that we can progress on getting
-pandas/numpy/scipy useable, which will be a huge win.
+pandas/numpy/scipy useable, which will be a huge win. See:
+https://github.com/QuantConnect/Lean/issues/525
