@@ -1,0 +1,141 @@
+
+See [[PythonApiCodingStyle]]
+
+== Current Style ==
+
+The current style reflects the naming conventions in the C# code
+that Python wraps, making it easier to find things between the languages.
+
+=== Overall Algorithm Structure ===
+{{{
+    def Initialize(self):
+        self.SetStartDate(2013,10,07)   #Set Start Date
+        self.SetEndDate(2013,10,11)     #Set End Date
+        self.SetCash(100000)             #Set Strategy Cash
+        self.AddSecurity(SecurityType.Equity, "SPY", 
+            Resolution.Second)
+
+    def OnData(self, data):
+        if not self.Portfolio.Invested:
+            self.SetHoldings("SPY", 1)
+}}}
+
+=== Indicators ===
+{{{
+    def init(self):
+        self.__macd = None
+        self.__Symbol = "SPY"
+
+    def Initialize(self):
+        # define our daily macd(12,26) with a 9 day signal
+        self.__macd = self.MACD(self.__Symbol, 9, 26, 9, 
+            MovingAverageType.Exponential, Resolution.Daily)
+
+
+    def OnData(self, data):
+        if not self.__macd.IsReady: return    
+
+        tolerance = 0.0025
+        holdings = self.Portfolio[self.__Symbol].Quantity        
+
+        signalDeltaPercent =
+            (self.__macd.Current.Value - 
+             self.__macd.Signal.Current.Value)/ self.__macd.Fast.Current.Value
+
+        if holdings <= 0 and signalDeltaPercent > tolerance:
+            self.SetHoldings(self.__Symbol, 1.0)
+        elif holdings >= 0 and signalDeltaPercent < -tolerance:
+            self.Liquidate(self.__Symbol)
+}}}
+
+=== Universe ===
+{{{
+    def __init__(self):
+        self.__numberOfSymbols = 5
+        self.__changes = SecurityChanges.None
+
+
+    def Initialize(self):
+        self.UniverseSettings.Resolution = Resolution.Daily        
+        self.AddUniverse(self.CoarseSelectionFunction)
+
+
+    def OnData(self, data):
+        if self.__changes == SecurityChanges.None: return
+
+        for security in self.__changes.RemovedSecurities:
+            if security.Invested:
+                self.Liquidate(security.Symbol)
+
+        for security in self.__changes.AddedSecurities:
+            self.SetHoldings(security.Symbol, Decimal(0.2))    
+
+        self.__changes = SecurityChanges.None;
+
+
+    def OnSecuritiesChanged(self, changes):
+        self.__changes = changes
+
+
+    def CoarseSelectionFunction(self, coarse):
+        sortedByDollarVolume = 
+            sorted(coarse, key=lambda x: x.DollarVolume, reverse=True) 
+        top5 = sortedByDollarVolume[:self.__numberOfSymbols]
+        return [x.Symbol for x in top5]
+}}}
+
+=== Order ===
+{{{
+    def __init__(self):
+        self.__Symbol = Symbol.Create("SPY", SecurityType.Equity, "USA")
+        self.__openMarketOnOpenOrders = []
+
+
+    def OnData(self, data):
+        if self.TimeIs(8, 12 + 2, 0):
+            self.Log("Submitting MarketOnOpenOrder")
+
+            newTicket = self.MarketOnOpenOrder(self.__Symbol, 50)
+            self.__openMarketOnOpenOrders.append(newTicket)
+
+        if len(self.__openMarketOnOpenOrders) == 1 
+            and datetime(self.Time).minute == 59:
+            ticket = self.__openMarketOnOpenOrders[0]
+
+            if ticket.Status == OrderStatus.Filled:
+                self.__openMarketOnOpenOrders = []
+                return
+
+            quantity = ticket.Quantity + 1
+            self.Log("Updating quantity  - New Quantity: {0}"
+                .format(quantity))
+
+            updateOrderFields = UpdateOrderFields()
+            updateOrderFields.Quantity = quantity
+            updateOrderFields.Tag = "Update #{0}"
+                .format(len(ticket.UpdateRequests) + 1)
+            ticket.Update(updateOrderFields)
+
+    def OnOrderEvent(self, orderEvent):
+        order = self.Transactions.GetOrderById(orderEvent.OrderId)
+        self.Log("{0}: {1}: {2}"
+            .format(self.Time, order.Type, orderEvent))
+}}}
+
+=== Setter ===
+{{{
+    def Initialize(self):
+        self.SetBrokerageMessageHandler(
+            CustomBrokerageMessageHandler(self))
+
+    class CustomBrokerageMessageHandler(IBrokerageMessageHandler):
+        def __init__(self, algo):
+            self._algo = algo
+
+        def handle(self, message):
+            toLog = "{0} Event: {1}"
+                .format(self._algo.Time, message.Message)
+            self._algo.Debug(toLog) 
+            self._algo.Log(toLog)
+
+}}}
