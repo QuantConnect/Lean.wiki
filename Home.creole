@@ -1,5 +1,5 @@
 Welcome to the Lean wiki!
-Anyone ligged into github can contribute to the Wiki.
+Anyone logged into github can contribute to the Wiki.
 
 There are also forums:
 https://www.quantconnect.com/forum/
