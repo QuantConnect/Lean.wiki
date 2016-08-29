@@ -1,0 +1,14 @@
+Welcome to the Lean wiki!
+Anyone ligged into github can contribute to the Wiki.
+
+There are also forums:
+https://www.quantconnect.com/forum/
+
+but forums can be hard to follow, and threads get abandonned; it's better to
+pull substantive topics into the Wiki for the knowledge-capture.
+
+
+* [[PythonApiCodingStyle]]
+
+
+
