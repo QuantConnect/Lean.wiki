@@ -1,0 +1,1 @@
+The project used to track the complete internationalization of LEAN, including support for setting the account currency, support applying fees in any currency, and support performing margin maths in the user-defined account currency.
