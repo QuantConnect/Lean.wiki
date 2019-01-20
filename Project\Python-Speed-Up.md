@@ -1,10 +1,10 @@
-# Python Execution Speed & Debugging Project 
+## Python Execution Speed & Debugging Project 
 
 Python is a core language supported by QuantConnect, yet operates at roughly 1/10th the speed of its C# counterpart. We would like to bring these two languages to near parity with an in-depth analysis of each piece of the speed delay and point by point improvement.
 
 LEAN is a C# algorithmic trading engine which is able to import python algorithms thanks to our fork of [PythonNet](https://github.com/QuantConnect/pythonnet). PythonNet translates the C# classes into the Python domain and carries across all the financial data needed. Although a single interaction with PythonNet is relatively fast; triggering this event millions of times is slow. 
 
-## Experiments Conducted 
+### Experiments Conducted 
 
 Over 6 months the LEAN core team has investigated various technologies to achieve better debugging and better execution speeds. These designs included:
 
@@ -14,7 +14,7 @@ Over 6 months the LEAN core team has investigated various technologies to achiev
 
 The core requirements were: *#1 Debugging. #2 Best Possible Speeds*. Over time we tested every technology implementing hello world examples and benchmarking them. We dove into the Python-C API and discovered that PythonNet was invoking the same calls we would need to call for a native C++ implementation and that a CPython implementation was much slower compared to invoking the C-API directly.
 
-## Today's Focus
+### Today's Focus
 
 Given these lessons: we have narrowed our focus to improve and optimize the LEAN-PythonNet interaction. The nice side effect of this is that we don't require a massive code rewrite of LEAN, it is a fairly low-risk way to make LEAN and Python better. There are three core concepts we can focus on for the most immediate results, similar to recycling! Reduce-Reuse-Recycle! :)
 
@@ -26,22 +26,22 @@ Given these lessons: we have narrowed our focus to improve and optimize the LEAN
 
 -----------
 
-## To Contribute:
+### To Contribute:
 
-### Install LEAN with Python
+#### Install LEAN with Python
  - Install LEAN.
  - Get LEAN [working with Python](https://github.com/QuantConnect/Lean/blob/master/Algorithm.Python/readme.md).
  - Get [a set of sample data](https://www.quantconnect.com/tutorials/open-source/using-the-api-file-provider) provided through QuantConnect website. 
  - Draft a test algorithm exploiting the QC API in Python.
  - Benchmark your performance - always record 3 values.
 
-### Install PythonNet Fork
+#### Install PythonNet Fork
  - Install [QuantConnect/PythonNet Counter Fork](https://github.com/QuantConnect/pythonnet/tree/counter)
  - Build our fork of PythonNet
  - Install it into your OS.
  - Confirm you're getting type counts at the end.
 
-### Find Improvements - Make PR
+#### Find Improvements - Make PR
  - Look deeply into how LEAN works, 
  - Analyze the calls to PythonNet, find hot spots in your favorite optimization tool. 
  - Reduce python calls as much as possible, reuse objects.
