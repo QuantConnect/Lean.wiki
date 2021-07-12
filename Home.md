@@ -7,9 +7,13 @@ This wiki seeks to capture important information relevant to:
 * [Contributions to LEAN](https://github.com/QuantConnect/Lean/blob/master/CONTRIBUTING.md)
 * Highlighting the LEAN Ecosystem.
 
-We will also highlight some key strategic projects:
 
-1. [Python Speed Up Initiative](https://github.com/QuantConnect/Lean/wiki/Project%5CPython-Speed-Up)
-2. [Internationalization](https://github.com/QuantConnect/Lean/wiki/Project%5CInternationalization)
+## Stable Version (1.5.2)
 
-Click through to the links above to see more details. Thank you for being an awesome part of the LEAN community! Contributions are welcome!
+<a href="https://linkify.me/MEBMnNF"><img src="https://github.com/aidenlab/JuiceboxLegacy/wiki/images/winlogo.png" width=100 align="middle"/></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://linkify.me/MEBMnNF">Lean for Windows</a>
+
+
+<a href="https://s3.amazonaws.com/hicfiles.tc4ga.com/public/Juicebox.dmg"><img src="https://github.com/aidenlab/JuiceboxLegacy/wiki/images/maclogo.png" width=100 align="middle"/></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://s3.amazonaws.com/hicfiles.tc4ga.com/public/Juicebox.dmg">Lean for Mac</a>
+
+
+<a href="https://s3.amazonaws.com/hicfiles.tc4ga.com/public/Juicebox.jar"><img src="https://github.com/aidenlab/JuiceboxLegacy/wiki/images/javalogo.png" width=100 align="middle"/></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://s3.amazonaws.com/hicfiles.tc4ga.com/public/Juicebox.jar">Lean jar (Unix, Windows, etc.)</a>
